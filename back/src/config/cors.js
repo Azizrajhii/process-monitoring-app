@@ -10,7 +10,9 @@ const splitOrigins = (value) =>
 export const getAllowedOrigins = () => {
   const fromClientUrl = splitOrigins(process.env.CLIENT_URL);
   const fromClientUrls = splitOrigins(process.env.CLIENT_URLS);
-  return Array.from(new Set([...fromClientUrl, ...fromClientUrls, ...LOCAL_ORIGINS]));
+  // The client is served by this same server on Render: always allow its own URL.
+  const self = splitOrigins(process.env.RENDER_EXTERNAL_URL);
+  return Array.from(new Set([...fromClientUrl, ...fromClientUrls, ...self, ...LOCAL_ORIGINS]));
 };
 
 export const corsOrigin = (origin, callback) => {

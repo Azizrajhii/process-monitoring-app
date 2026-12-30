@@ -4,7 +4,7 @@ services:
     name: process-monitoring
     runtime: node
     plan: free
-    buildCommand: cd client && npm ci && npm run build && cd ../back && npm ci && (node scripts/seed-users.js && npm run seed:dashboard || echo "demo seed skipped")
+    buildCommand: cd client && npm ci && npm run build && cd ../back && npm install --omit=dev --legacy-peer-deps && (node scripts/seed-users.js && npm run seed:dashboard || echo "demo seed skipped")
     startCommand: cd back && npm start
     healthCheckPath: /api/health
     envVars:

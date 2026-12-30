@@ -12,11 +12,10 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
 import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
 import AppTheme from '../../theme/AppTheme';
-import ColorModeSelect from '../../theme/ColorModeSelect';
+import AuthShell from '../auth/AuthShell';
 import { GoogleIcon } from '../CustomIcons';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../api/http';
@@ -28,46 +27,20 @@ const Card = styled(MuiCard)(({ theme }) => ({
   flexDirection: 'column',
   alignSelf: 'center',
   width: '100%',
-  padding: theme.spacing(2.5),
+  padding: theme.spacing(3.5),
   gap: theme.spacing(1.2),
   margin: 'auto',
-  boxShadow:
-    'hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px',
+  borderRadius: 24,
+  backdropFilter: 'blur(16px)',
+  backgroundColor: 'rgba(255, 255, 255, 0.82)',
+  boxShadow: '0 30px 80px -30px rgba(15, 23, 42, 0.25)',
   [theme.breakpoints.up('sm')]: {
     width: '450px',
   },
   ...theme.applyStyles('dark', {
-    boxShadow:
-      'hsla(220, 30%, 5%, 0.5) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.08) 0px 15px 35px -5px',
+    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    boxShadow: '0 30px 80px -30px rgba(0, 0, 0, 0.7)',
   }),
-}));
-
-const SignUpContainer = styled(Stack)(({ theme }) => ({
-  minHeight: '100%',
-  paddingTop: theme.spacing(1),
-  paddingBottom: theme.spacing(2),
-  paddingLeft: theme.spacing(2),
-  paddingRight: theme.spacing(2),
-  [theme.breakpoints.up('sm')]: {
-    paddingTop: theme.spacing(1.5),
-    paddingBottom: theme.spacing(4),
-    paddingLeft: theme.spacing(4),
-    paddingRight: theme.spacing(4),
-  },
-  '&::before': {
-    content: '""',
-    display: 'block',
-    position: 'absolute',
-    zIndex: -1,
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(ellipse at 50% 50%, hsl(210, 100%, 97%), hsl(0, 0%, 100%))',
-    backgroundRepeat: 'no-repeat',
-    ...theme.applyStyles('dark', {
-      backgroundImage:
-        'radial-gradient(at 50% 50%, hsla(210, 100%, 16%, 0.5), hsl(220, 30%, 5%))',
-    }),
-  },
 }));
 
 export default function SignUp(props: { disableCustomTheme?: boolean }) {
@@ -95,7 +68,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
 
     if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
       setEmailError(true);
-      setEmailErrorMessage('Please enter a valid email address.');
+      setEmailErrorMessage('Veuillez saisir une adresse email valide.');
       isValid = false;
     } else {
       setEmailError(false);
@@ -104,7 +77,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
 
     if (!password.value || password.value.length < 6) {
       setPasswordError(true);
-      setPasswordErrorMessage('Password must be at least 6 characters long.');
+      setPasswordErrorMessage('Le mot de passe doit contenir au moins 6 caractères.');
       isValid = false;
     } else {
       setPasswordError(false);
@@ -113,7 +86,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
 
     if (!name.value || name.value.length < 1) {
       setNameError(true);
-      setNameErrorMessage('Name is required.');
+      setNameErrorMessage('Le nom est obligatoire.');
       isValid = false;
     } else {
       setNameError(false);
@@ -122,7 +95,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
 
     if (!role) {
       setRoleError(true);
-      setRoleErrorMessage('Role is required.');
+      setRoleErrorMessage('Le rôle est obligatoire.');
       isValid = false;
     } else {
       setRoleError(false);
@@ -216,15 +189,20 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
   return (
     <AppTheme {...props}>
       <CssBaseline enableColorScheme />
-      <ColorModeSelect sx={{ position: 'fixed', top: '1rem', right: '1rem' }} />
-      <SignUpContainer direction="column" justifyContent="flex-start" alignItems="center">
+      <AuthShell
+        image="/images/engineer-lab.jpg"
+        headline="Rejoignez la plateforme qualité de votre usine."
+      >
         <Card variant="outlined">
           <Typography
             component="h1"
             variant="h4"
-            sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
+            sx={{ width: '100%', fontSize: 'clamp(1.8rem, 8vw, 2.1rem)', fontWeight: 800, letterSpacing: '-0.03em' }}
           >
-            Sign up
+            Créer un compte
+          </Typography>
+          <Typography sx={{ color: 'text.secondary', mt: -0.5, mb: 0.5 }}>
+            Quelques secondes suffisent pour démarrer.
           </Typography>
           <Box
             component="form"
@@ -232,14 +210,14 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
             sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}
           >
             <FormControl>
-              <FormLabel htmlFor="name">Full name</FormLabel>
+              <FormLabel htmlFor="name">Nom complet</FormLabel>
               <TextField
                 autoComplete="name"
                 name="name"
                 required
                 fullWidth
                 id="name"
-                placeholder="Jon Snow"
+                placeholder="Prénom Nom"
                 error={nameError}
                 helperText={nameErrorMessage}
                 color={nameError ? 'error' : 'primary'}
@@ -251,7 +229,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
                 required
                 fullWidth
                 id="email"
-                placeholder="your@email.com"
+                placeholder="vous@entreprise.com"
                 name="email"
                 autoComplete="email"
                 variant="outlined"
@@ -261,7 +239,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
               />
             </FormControl>
             <FormControl>
-              <FormLabel htmlFor="password">Password</FormLabel>
+              <FormLabel htmlFor="password">Mot de passe</FormLabel>
               <TextField
                 required
                 fullWidth
@@ -277,7 +255,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
               />
             </FormControl>
             <FormControl fullWidth error={roleError}>
-              <FormLabel htmlFor="role">Role</FormLabel>
+              <FormLabel htmlFor="role">Rôle</FormLabel>
               <Select
                 id="role"
                 name="role"
@@ -294,10 +272,10 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
                 required
               >
                 <MenuItem value="" disabled>
-                  Select your role
+                  Choisissez votre rôle
                 </MenuItem>
-                <MenuItem value="operator">Operator</MenuItem>
-                <MenuItem value="quality">Quality Manager</MenuItem>
+                <MenuItem value="operator">Opérateur</MenuItem>
+                <MenuItem value="quality">Manager Qualité</MenuItem>
                 <MenuItem value="manager">Manager</MenuItem>
               </Select>
               {roleError && (
@@ -308,7 +286,7 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
             </FormControl>
             <FormControlLabel
               control={<Checkbox value="allowExtraEmails" color="primary" />}
-              label="I want to receive updates via email."
+              label="Je souhaite recevoir les nouveautés par email."
             />
             {serverError && (
               <Typography color="error" variant="body2" sx={{ textAlign: 'center' }}>
@@ -319,13 +297,22 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
               type="submit"
               fullWidth
               variant="contained"
-              disabled={loading}
+              disabled={loading} sx={{
+                py: 1.2,
+                borderRadius: 99,
+                fontWeight: 700,
+                color: '#fff',
+                border: 0,
+                background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
+                boxShadow: '0 12px 28px -12px rgba(59, 130, 246, 0.8)',
+                '&:hover': { background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)', filter: 'brightness(1.08)' },
+              }}
             >
-              {loading ? 'Inscription...' : 'Sign up'}
+              {loading ? 'Inscription...' : 'Créer mon compte'}
             </Button>
           </Box>
           <Divider>
-            <Typography sx={{ color: 'text.secondary' }}>or</Typography>
+            <Typography sx={{ color: 'text.secondary' }}>ou</Typography>
           </Divider>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
             <Button
@@ -335,21 +322,21 @@ export default function SignUp(props: { disableCustomTheme?: boolean }) {
               disabled={oauthLoading || !role}
               startIcon={<GoogleIcon />}
             >
-              {oauthLoading ? 'Connexion...' : 'Sign up with Google'}
+              {oauthLoading ? 'Connexion...' : 'Continuer avec Google'}
             </Button>
             <Typography sx={{ textAlign: 'center' }}>
-              Already have an account?{' '}
+              Déjà un compte ?{' '}
               <Link
                 href="/signin"
                 variant="body2"
                 sx={{ alignSelf: 'center' }}
               >
-                Sign in
+                Se connecter
               </Link>
             </Typography>
           </Box>
         </Card>
-      </SignUpContainer>
+      </AuthShell>
     </AppTheme>
   );
 }

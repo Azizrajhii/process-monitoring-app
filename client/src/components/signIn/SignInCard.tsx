@@ -23,14 +23,16 @@ const Card = styled(MuiCard)(({ theme }) => ({
   width: '100%',
   padding: theme.spacing(4),
   gap: theme.spacing(2),
-  boxShadow:
-    'hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px',
+  borderRadius: 24,
+  backdropFilter: 'blur(16px)',
+  backgroundColor: 'rgba(255, 255, 255, 0.82)',
+  boxShadow: '0 30px 80px -30px rgba(15, 23, 42, 0.25)',
   [theme.breakpoints.up('sm')]: {
     width: '450px',
   },
   ...theme.applyStyles('dark', {
-    boxShadow:
-      'hsla(220, 30%, 5%, 0.5) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.08) 0px 15px 35px -5px',
+    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    boxShadow: '0 30px 80px -30px rgba(0, 0, 0, 0.7)',
   }),
 }));
 
@@ -72,7 +74,7 @@ export default function SignInCard() {
 
     if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
       setEmailError(true);
-      setEmailErrorMessage('Please enter a valid email address.');
+      setEmailErrorMessage('Veuillez saisir une adresse email valide.');
       isValid = false;
     } else {
       setEmailError(false);
@@ -81,7 +83,7 @@ export default function SignInCard() {
 
     if (!password.value || password.value.length < 6) {
       setPasswordError(true);
-      setPasswordErrorMessage('Password must be at least 6 characters long.');
+      setPasswordErrorMessage('Le mot de passe doit contenir au moins 6 caractères.');
       isValid = false;
     } else {
       setPasswordError(false);
@@ -148,9 +150,12 @@ export default function SignInCard() {
       <Typography
         component="h1"
         variant="h4"
-        sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
+        sx={{ width: '100%', fontSize: 'clamp(1.8rem, 8vw, 2.1rem)', fontWeight: 800, letterSpacing: '-0.03em' }}
       >
-        Sign in
+        Connexion
+      </Typography>
+      <Typography sx={{ color: 'text.secondary', mt: -1 }}>
+        Accédez à votre espace de pilotage qualité.
       </Typography>
       <Box
         component="form"
@@ -166,7 +171,7 @@ export default function SignInCard() {
             id="email"
             type="email"
             name="email"
-            placeholder="your@email.com"
+            placeholder="vous@entreprise.com"
             autoComplete="email"
             autoFocus
             required
@@ -177,14 +182,14 @@ export default function SignInCard() {
         </FormControl>
         <FormControl>
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-            <FormLabel htmlFor="password">Password</FormLabel>
+            <FormLabel htmlFor="password">Mot de passe</FormLabel>
             <Link
               component={RouterLink}
               to="/forgot-password"
               variant="body2"
               sx={{ alignSelf: 'baseline' }}
             >
-              Forgot your password?
+              Mot de passe oublié ?
             </Link>
           </Box>
           <TextField
@@ -204,18 +209,27 @@ export default function SignInCard() {
         </FormControl>
         <FormControlLabel
           control={<Checkbox value="remember" color="primary" />}
-          label="Remember me"
+          label="Se souvenir de moi"
         />
         {serverError && (
           <Typography color="error" variant="body2" sx={{ textAlign: 'center' }}>
             {serverError}
           </Typography>
         )}
-        <Button type="submit" fullWidth variant="contained" disabled={loading}>
-          {loading ? 'Connexion...' : 'Sign in'}
+        <Button type="submit" fullWidth variant="contained" disabled={loading} sx={{
+            py: 1.2,
+            borderRadius: 99,
+            fontWeight: 700,
+            color: '#fff',
+            border: 0,
+            background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
+            boxShadow: '0 12px 28px -12px rgba(59, 130, 246, 0.8)',
+            '&:hover': { background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)', filter: 'brightness(1.08)' },
+          }}>
+          {loading ? 'Connexion...' : 'Se connecter'}
         </Button>
         <Typography sx={{ textAlign: 'center' }}>
-          Don&apos;t have an account?{' '}
+          Pas encore de compte ?{' '}
           <span>
             <Link
               component={RouterLink}
@@ -223,12 +237,12 @@ export default function SignInCard() {
               variant="body2"
               sx={{ alignSelf: 'center' }}
             >
-              Sign up
+              Créer un compte
             </Link>
           </span>
         </Typography>
       </Box>
-      <Divider>or</Divider>
+      <Divider>ou</Divider>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Button
           fullWidth
@@ -237,7 +251,7 @@ export default function SignInCard() {
           disabled={oauthLoading}
           startIcon={<GoogleIcon />}
         >
-          {oauthLoading ? 'Connexion...' : 'Sign in with Google'}
+          {oauthLoading ? 'Connexion...' : 'Continuer avec Google'}
         </Button>
       </Box>
     </Card>

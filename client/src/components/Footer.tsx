@@ -1,225 +1,149 @@
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
-import InputLabel from '@mui/material/InputLabel';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/X';
+import { Link as RouterLink } from 'react-router-dom';
+import BrandLogo, { APP_NAME } from './landing/BrandLogo';
 
-function Copyright() {
-  return (
-    <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
-      {'Copyright © '}
-      <Link color="text.secondary" href="https://mui.com/">
-        Sitemark
-      </Link>
-      &nbsp;
-      {new Date().getFullYear()}
-    </Typography>
-  );
-}
+const columns = [
+  {
+    title: 'Plateforme',
+    links: [
+      { label: 'Fonctionnalités', href: '/#features' },
+      { label: 'Rôles', href: '/#roles' },
+      { label: 'Méthode', href: '/#method' },
+      { label: 'FAQ', href: '/#faq' },
+    ],
+  },
+  {
+    title: 'Accès',
+    links: [
+      { label: 'Se connecter', to: '/signin' },
+      { label: 'Créer un compte', to: '/signup' },
+      { label: 'Mot de passe oublié', to: '/forgot-password' },
+    ],
+  },
+];
+
+const linkSx = {
+  color: 'rgba(203, 213, 225, 0.75)',
+  textDecoration: 'none',
+  fontSize: '0.92rem',
+  width: 'fit-content',
+  transition: 'color 0.25s, transform 0.25s',
+  '&:hover': { color: '#fff', transform: 'translateX(3px)' },
+};
 
 export default function Footer() {
   return (
-    <Container
+    <Box
       id="footer"
+      component="footer"
       sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: { xs: 4, sm: 8 },
-        py: { xs: 8, sm: 10 },
-        textAlign: { sm: 'center', md: 'left' },
+        position: 'relative',
+        overflow: 'hidden',
+        color: '#fff',
+        bgcolor: '#060c1e',
+        pt: { xs: 8, md: 10 },
+        pb: 4,
       }}
     >
       <Box
+        aria-hidden
         sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          width: '100%',
-          justifyContent: 'space-between',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '1px',
+          background: 'linear-gradient(90deg, transparent, rgba(96,165,250,0.6), rgba(34,211,238,0.6), transparent)',
         }}
-      >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 4,
-            minWidth: { xs: '100%', sm: '60%' },
-          }}
-        >
-          <Box sx={{ width: { xs: '100%', sm: '60%' } }}>
-            <Typography
-              component="span"
-              variant="h6"
-              sx={{ fontWeight: 700, letterSpacing: 0.4, color: 'text.primary' }}
-            >
-              PFE Platform
-            </Typography>
-            <Typography variant="body2" gutterBottom sx={{ fontWeight: 600, mt: 2 }}>
-              Join the newsletter
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-              Subscribe for weekly updates. No spams ever!
-            </Typography>
-            <InputLabel htmlFor="email-newsletter">Email</InputLabel>
-            <Stack direction="row" spacing={1} useFlexGap>
-              <TextField
-                id="email-newsletter"
-                hiddenLabel
-                size="small"
-                variant="outlined"
-                fullWidth
-                aria-label="Enter your email address"
-                placeholder="Your email address"
-                slotProps={{
-                  htmlInput: {
-                    autoComplete: 'off',
-                    'aria-label': 'Enter your email address',
-                  },
-                }}
-                sx={{ width: '250px' }}
-              />
-              <Button
-                variant="contained"
-                color="primary"
-                size="small"
-                sx={{ flexShrink: 0 }}
-              >
-                Subscribe
-              </Button>
-            </Stack>
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            flexDirection: 'column',
-            gap: 1,
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
-            Product
-          </Typography>
-          <Link color="text.secondary" variant="body2" href="#">
-            Features
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Testimonials
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Highlights
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Pricing
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            FAQs
-          </Link>
-        </Box>
-        <Box
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            flexDirection: 'column',
-            gap: 1,
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
-            Company
-          </Typography>
-          <Link color="text.secondary" variant="body2" href="#">
-            About us
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Careers
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Press
-          </Link>
-        </Box>
-        <Box
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            flexDirection: 'column',
-            gap: 1,
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
-            Legal
-          </Typography>
-          <Link color="text.secondary" variant="body2" href="#">
-            Terms
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Privacy
-          </Link>
-          <Link color="text.secondary" variant="body2" href="#">
-            Contact
-          </Link>
-        </Box>
-      </Box>
+      />
       <Box
+        aria-hidden
         sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          pt: { xs: 4, sm: 8 },
-          width: '100%',
-          borderTop: '1px solid',
-          borderColor: 'divider',
+          position: 'absolute',
+          width: 600,
+          height: 600,
+          bottom: -380,
+          left: '50%',
+          ml: '-300px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(59,130,246,0.25), transparent 65%)',
+          filter: 'blur(40px)',
+          pointerEvents: 'none',
         }}
-      >
-        <div>
-          <Link color="text.secondary" variant="body2" href="#">
-            Privacy Policy
-          </Link>
-          <Typography sx={{ display: 'inline', mx: 0.5, opacity: 0.5 }}>
-            &nbsp;•&nbsp;
-          </Typography>
-          <Link color="text.secondary" variant="body2" href="#">
-            Terms of Service
-          </Link>
-          <Copyright />
-        </div>
-        <Stack
-          direction="row"
-          spacing={1}
-          useFlexGap
-          sx={{ justifyContent: 'left', color: 'text.secondary' }}
+      />
+      <Container maxWidth="lg" sx={{ position: 'relative' }}>
+        <Grid container spacing={{ xs: 5, md: 8 }}>
+          <Grid size={{ xs: 12, md: 5 }}>
+            <BrandLogo light />
+            <Typography sx={{ mt: 2.5, color: 'rgba(203, 213, 225, 0.75)', maxWidth: 380, lineHeight: 1.7 }}>
+              La plateforme de pilotage qualité qui réunit mesures, capabilité, alertes et actions correctives pour
+              les équipes terrain et management.
+            </Typography>
+          </Grid>
+          {columns.map((column) => (
+            <Grid size={{ xs: 6, md: 2.5 }} key={column.title}>
+              <Typography sx={{ fontWeight: 700, mb: 2, fontSize: '0.95rem' }}>{column.title}</Typography>
+              <Stack spacing={1.3}>
+                {column.links.map((link) =>
+                  'to' in link ? (
+                    <Link key={link.label} component={RouterLink} to={link.to} sx={linkSx}>
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <Link key={link.label} href={link.href} sx={linkSx}>
+                      {link.label}
+                    </Link>
+                  ),
+                )}
+              </Stack>
+            </Grid>
+          ))}
+          <Grid size={{ xs: 12, md: 2 }}>
+            <Typography sx={{ fontWeight: 700, mb: 2, fontSize: '0.95rem' }}>Projet</Typography>
+            <IconButton
+              href="https://github.com/Azizrajhii/process-monitoring-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              sx={{
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.18)',
+                transition: 'transform 0.3s, background 0.3s',
+                '&:hover': { background: 'rgba(255,255,255,0.1)', transform: 'translateY(-3px)' },
+              }}
+            >
+              <GitHubIcon fontSize="small" />
+            </IconButton>
+          </Grid>
+        </Grid>
+
+        <Box
+          sx={{
+            mt: { xs: 6, md: 8 },
+            pt: 3,
+            borderTop: '1px solid rgba(255,255,255,0.08)',
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: 1,
+            justifyContent: 'space-between',
+            alignItems: { xs: 'flex-start', sm: 'center' },
+          }}
         >
-          <IconButton
-            color="inherit"
-            size="small"
-            href="https://github.com/mui"
-            aria-label="GitHub"
-            sx={{ alignSelf: 'center' }}
-          >
-            <GitHubIcon />
-          </IconButton>
-          <IconButton
-            color="inherit"
-            size="small"
-            href="https://x.com/MaterialUI"
-            aria-label="X"
-            sx={{ alignSelf: 'center' }}
-          >
-            <TwitterIcon />
-          </IconButton>
-          <IconButton
-            color="inherit"
-            size="small"
-            href="https://www.linkedin.com/company/mui/"
-            aria-label="LinkedIn"
-            sx={{ alignSelf: 'center' }}
-          >
-            <LinkedInIcon />
-          </IconButton>
-        </Stack>
-      </Box>
-    </Container>
+          <Typography variant="body2" sx={{ color: 'rgba(148, 163, 184, 0.8)' }}>
+            © {new Date().getFullYear()} {APP_NAME}. Tous droits réservés.
+          </Typography>
+          <Link href="#top" sx={{ ...linkSx, fontSize: '0.85rem' }}>
+            Retour en haut ↑
+          </Link>
+        </Box>
+      </Container>
+    </Box>
   );
 }

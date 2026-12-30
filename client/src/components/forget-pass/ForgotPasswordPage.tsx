@@ -9,6 +9,7 @@ import Stack from '@mui/material/Stack';
 import Link from '@mui/material/Link';
 import { Link as RouterLink } from 'react-router-dom';
 import { api } from '../../api/http';
+import AuthShell from '../auth/AuthShell';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = React.useState('');
@@ -43,42 +44,65 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ py: 10 }}>
-      <Stack spacing={2}>
-        <Typography variant="h4" component="h1">
-          Forgot password
-        </Typography>
-        <Typography color="text.secondary">
-          Entrez votre email pour generer un lien de reinitialisation.
-        </Typography>
+    <AuthShell headline="Un oubli ? On vous remet en selle.">
+      <Container
+        maxWidth="sm"
+        sx={(theme) => ({
+          p: { xs: 3, sm: 4.5 },
+          borderRadius: '24px',
+          border: '1px solid',
+          borderColor: 'divider',
+          backdropFilter: 'blur(16px)',
+          backgroundColor: 'rgba(255, 255, 255, 0.82)',
+          boxShadow: '0 30px 80px -30px rgba(15, 23, 42, 0.25)',
+          maxWidth: { sm: 480 },
+          ...theme.applyStyles('dark', { backgroundColor: 'rgba(15, 23, 42, 0.7)' }),
+        })}
+      >
+        <Stack spacing={2}>
+          <Typography variant="h4" component="h1" sx={{ fontWeight: 800, letterSpacing: '-0.03em' }}>
+            Mot de passe oublié
+          </Typography>
+          <Typography color="text.secondary">
+            Entrez votre email pour generer un lien de reinitialisation.
+          </Typography>
 
-        <Box component="form" onSubmit={onSubmit} sx={{ display: 'grid', gap: 2 }}>
-          <TextField
-            required
-            type="email"
-            label="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-          />
+          <Box component="form" onSubmit={onSubmit} sx={{ display: 'grid', gap: 2 }}>
+            <TextField
+              required
+              type="email"
+              label="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="vous@entreprise.com"
+            />
 
-          {error && <Alert severity="error">{error}</Alert>}
-          {message && <Alert severity="success">{message}</Alert>}
-          {resetUrl && (
-            <Alert severity="info">
-              Lien de reinitialisation: <a href={resetUrl}>{resetUrl}</a>
-            </Alert>
-          )}
+            {error && <Alert severity="error">{error}</Alert>}
+            {message && <Alert severity="success">{message}</Alert>}
+            {resetUrl && (
+              <Alert severity="info">
+                Lien de reinitialisation: <a href={resetUrl}>{resetUrl}</a>
+              </Alert>
+            )}
 
-          <Button type="submit" variant="contained" disabled={loading}>
-            {loading ? 'Envoi...' : 'Generer le lien'}
-          </Button>
-        </Box>
+            <Button type="submit" variant="contained" disabled={loading} sx={{
+              py: 1.2,
+              borderRadius: 99,
+              fontWeight: 700,
+              color: '#fff',
+              border: 0,
+              background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
+              '&:hover': { background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)', filter: 'brightness(1.08)' },
+            }}>
+              {loading ? 'Envoi...' : 'Generer le lien'}
+            </Button>
+          </Box>
 
-        <Link component={RouterLink} to="/signin" variant="body2">
-          Retour a Sign in
-        </Link>
-      </Stack>
-    </Container>
+          <Link component={RouterLink} to="/signin" variant="body2">
+            ← Retour à la connexion
+          </Link>
+        </Stack>
+      </Container>
+    </AuthShell>
   );
 }

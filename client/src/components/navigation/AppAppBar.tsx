@@ -26,6 +26,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useRealtimeNotifications } from '../../context/RealtimeNotificationsContext';
 import { defaultDashboardByRole, menuByRole, profilePathByRole } from './menuByRole';
 import { sideMenuWidth } from './SideMenu';
+import BrandLogo, { brandGradient } from '../landing/BrandLogo';
 
 const ROLE_LABELS: Record<string, string> = {
   operator: 'Operateur',
@@ -40,7 +41,10 @@ const ROLE_COLORS: Record<string, 'default' | 'primary' | 'secondary' | 'info'> 
 };
 
 const publicNavItems = [
-  { label: 'Accueil', href: '#home' },
+  { label: 'Fonctionnalités', href: '#features' },
+  { label: 'Rôles', href: '#roles' },
+  { label: 'Méthode', href: '#method' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#footer' },
 ];
 
@@ -58,6 +62,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     : alpha(theme.palette.background.default, 0.4),
   boxShadow: (theme.vars || theme).shadows[1],
   padding: '8px 12px',
+  transition: 'background-color 0.4s, border-color 0.4s, box-shadow 0.4s',
 }));
 
 export default function AppAppBar() {
@@ -66,6 +71,17 @@ export default function AppAppBar() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { unreadCount, notifications, clearUnread, markAllAsRead } = useRealtimeNotifications();
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Sur la page publique, la barre reste sombre et transparente au-dessus du hero
+  const overHero = !user && !scrolled;
 
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
@@ -104,6 +120,7 @@ export default function AppAppBar() {
     <AppBar
       position="fixed"
       enableColorOnDark
+      data-mui-color-scheme={overHero ? 'dark' : undefined}
       sx={{
         boxShadow: 0,
         bgcolor: 'transparent',
@@ -116,26 +133,20 @@ export default function AppAppBar() {
       }}
     >
       <Container maxWidth="xl">
-        <StyledToolbar variant="dense" disableGutters>
+        <StyledToolbar
+          variant="dense"
+          disableGutters
+          sx={
+            overHero
+              ? { backgroundColor: 'rgba(6, 12, 30, 0.25)', borderColor: 'rgba(255, 255, 255, 0.1)', boxShadow: 'none' }
+              : !user
+                ? { boxShadow: '0 12px 40px -18px rgba(15, 23, 42, 0.35)' }
+                : undefined
+          }
+        >
           <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', px: 0 }}>
-            <Typography
-              component="button"
-              type="button"
-              variant="h6"
-              onClick={() => navigate(user ? defaultDashboardByRole[user.role] : '/')}
-              sx={{
-                fontWeight: 700,
-                letterSpacing: 0.4,
-                color: 'text.primary',
-                background: 'none',
-                border: 0,
-                cursor: 'pointer',
-                p: 0,
-              }}
-            >
-              PFE Platform
-            </Typography>
-            <Box sx={{ display: { xs: 'none', md: user ? 'none' : 'flex' }, ml: 2 }}>
+            <BrandLogo size="small" onClick={() => navigate(user ? defaultDashboardByRole[user.role] : '/')} />
+            <Box sx={{ display: { xs: 'none', md: user ? 'none' : 'flex' }, ml: 3, gap: 0.5 }}>
               {navItems.map((item) => (
                 <Button
                   key={item.label}
@@ -147,9 +158,27 @@ export default function AppAppBar() {
                       : () => navigate(item.href)
                   }
                   variant="text"
-                  color="info"
                   size="small"
-                  sx={{ minWidth: 0 }}
+                  sx={{
+                    minWidth: 0,
+                    position: 'relative',
+                    color: 'text.secondary',
+                    fontWeight: 600,
+                    '&::after': {
+                      content: '""',
+                      position: 'absolute',
+                      left: 10,
+                      right: 10,
+                      bottom: 2,
+                      height: 2,
+                      borderRadius: 2,
+                      background: brandGradient,
+                      transform: 'scaleX(0)',
+                      transition: 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+                    },
+                    '&:hover': { color: 'text.primary', background: 'none' },
+                    '&:hover::after': { transform: 'scaleX(1)' },
+                  }}
                 >
                   {item.label}
                 </Button>
@@ -239,11 +268,30 @@ export default function AppAppBar() {
               </>
             ) : (
               <>
-                <Button color="primary" variant="text" size="small" onClick={() => navigate('/signin')}>
-                  Sign in
+                <Button
+                  variant="text"
+                  size="small"
+                  onClick={() => navigate('/signin')}
+                  sx={{ color: 'text.primary', fontWeight: 600 }}
+                >
+                  Se connecter
                 </Button>
-                <Button color="primary" variant="contained" size="small" onClick={() => navigate('/signup')}>
-                  Sign up
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => navigate('/signup')}
+                  sx={{
+                    px: 2,
+                    borderRadius: 99,
+                    color: '#fff',
+                    fontWeight: 700,
+                    border: 0,
+                    background: brandGradient,
+                    boxShadow: '0 8px 20px -8px rgba(59, 130, 246, 0.8)',
+                    '&:hover': { background: brandGradient, filter: 'brightness(1.08)' },
+                  }}
+                >
+                  Commencer
                 </Button>
               </>
             )}
@@ -331,7 +379,7 @@ export default function AppAppBar() {
                         navigate('/signup');
                         setOpen(false);
                       }}>
-                        Sign up
+                        Créer un compte
                       </Button>
                     </MenuItem>
                     <MenuItem>
@@ -339,7 +387,7 @@ export default function AppAppBar() {
                         navigate('/signin');
                         setOpen(false);
                       }}>
-                        Sign in
+                        Se connecter
                       </Button>
                     </MenuItem>
                   </>

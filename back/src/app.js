@@ -1,6 +1,9 @@
 import cors from 'cors';
 import express from 'express';
 import morgan from 'morgan';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import apiRoutes from './routes/index.js';
 import { notFound } from './middlewares/notFound.js';
 import { errorHandler } from './middlewares/errorHandler.js';
@@ -28,6 +31,13 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api', auditMiddleware);
 app.use('/api', apiRoutes);
+
+// Serve the built React client (client/dist) from the same server in production.
+const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^\/(?!api|socket\.io).*/, (_req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+}
 app.use(notFound);
 app.use(errorHandler);
 

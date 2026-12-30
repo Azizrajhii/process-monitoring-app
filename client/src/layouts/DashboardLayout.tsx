@@ -2,11 +2,13 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
 import { alpha } from '@mui/material/styles';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import AppAppBar from '../components/navigation/AppAppBar';
 import SideMenu, { sideMenuWidth } from '../components/navigation/SideMenu';
 
 export default function DashboardLayout() {
+  const location = useLocation();
+
   return (
     <Box
       sx={(theme) => ({
@@ -32,11 +34,13 @@ export default function DashboardLayout() {
       >
         <Toolbar />
         <Stack
+          key={location.pathname}
           spacing={2}
           sx={{
             px: { xs: 1.5, md: 2.5 },
             pb: 5,
             mt: { xs: 1, md: 0 },
+            animation: 'pm-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
           }}
         >
           <Outlet />

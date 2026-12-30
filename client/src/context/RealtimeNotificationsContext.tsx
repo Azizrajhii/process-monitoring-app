@@ -22,7 +22,9 @@ const getSocketUrl = () => {
   const fromEnv = import.meta.env.VITE_SOCKET_URL;
   if (fromEnv) return fromEnv;
 
-  const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://process-monitoring-app-3.onrender.com/api';
+  const apiBase = import.meta.env.VITE_API_BASE_URL;
+  // Without an explicit API URL the client is served by the backend itself: same origin.
+  if (!apiBase || apiBase.startsWith('/')) return window.location.origin;
   return apiBase.endsWith('/api') ? apiBase.slice(0, -4) : apiBase;
 };
 
